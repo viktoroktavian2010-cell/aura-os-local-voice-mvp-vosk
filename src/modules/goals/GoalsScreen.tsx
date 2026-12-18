@@ -1,0 +1,41 @@
+import { useState, type FormEvent } from 'react';
+import type { Goal, GoalPriority, GoalStatus } from '../../core/db/types';
+import { auraUseCases } from '../../core/db/useCases';
+import { useResource } from '../../shared/utils/useResource';
+import { EmptyState, ErrorState, GlassCard, GoldButton, Modal, ProgressRing } from '../../shared/ui';
+import { ScreenHeading } from '../../shared/ui/ScreenHeading';
+import { formatDate, formatMoneyMinor } from '../../shared/utils/format';
+
+const statuses: Record<GoalStatus, string> = { planned: 'Запланирована', active: 'Активна', paused: 'На паузе', completed: 'Завершена', cancelled: 'Отменена' };
+const priorities: Record<GoalPriority, string> = { low: 'Низкий', medium: 'Средний', high: 'Высокий' };
+const load = async () => Promise.all([auraUseCases.listGoals(), auraUseCases.listSavings()]);
+export function GoalsScreen({ revision }: { revision: number }) {
+  const resource = useResource(load, revision); const [title, setTitle] = useState(''); const [notice, setNotice] = useState('');
+  const [editing, setEditing] = useState<Goal | null>(null); const [editTitle, setEditTitle] = useState(''); const [editStatus, setEditStatus] = useState<GoalStatus>('planned');
+  const [editPriority, setEditPriority] = useState<GoalPriority>('medium'); const [linkedSavingId, setLinkedSavingId] = useState(''); const [stepDraft, setStepDraft] = useState<Record<string,string>>({});
+  const goals = resource.data?.[0] ?? []; const savings = resource.data?.[1] ?? [];
+  const submit = async (e: FormEvent) => { e.preventDefault(); try { await auraUseCases.addGoal(title); setTitle(''); setNotice('Цель создана.'); } catch (error) { setNotice(error instanceof Error ? error.message : 'Не удалось сохранить цель.'); } };
+  const openEdit = (goal: Goal) => { setEditing(goal); setEditTitle(goal.title); setEditStatus(goal.status); setEditPriority(goal.priority); setLinkedSavingId(goal.linkedSavingId ?? ''); };
+  const saveEdit = async (e: FormEvent) => { e.preventDefault(); if (!editing) return; try { await auraUseCases.saveGoal({ ...editing, title: editTitle, status: editStatus, priority: editPriority, linkedSavingId: linkedSavingId || null }); setEditing(null); setNotice('Изменения цели сохранены.'); } catch (error) { setNotice(error instanceof Error ? error.message : 'Не удалось обновить цель.'); } };
+  const deleteGoal = async (goal: Goal) => { if (!window.confirm(`Удалить цель «${goal.title}» и её шаги?`)) return; try { await auraUseCases.deleteGoal(goal.id); setNotice('Цель удалена.'); } catch (error) { setNotice(error instanceof Error ? error.message : 'Не удалось удалить цель.'); } };
+  const addStep = async (goal: Goal) => { const title = stepDraft[goal.id]?.trim(); if (!title) { setNotice('Введите название шага.'); return; } try { await auraUseCases.addGoalStep(goal.id, title); setStepDraft({ ...stepDraft, [goal.id]: '' }); setNotice('Шаг добавлен.'); } catch (error) { setNotice(error instanceof Error ? error.message : 'Не удалось добавить шаг.'); } };
+  if (resource.error) return <><ScreenHeading eyebrow="INTENTIONS / GOALS" title="Цели" description="Цели, шаги, статусы и прогресс хранятся локально."/><ErrorState message={resource.error} onRetry={resource.retry}/></>;
+  const completed = goals.filter(g => g.status === 'completed').length;
+  return <><ScreenHeading eyebrow="INTENTIONS / GOALS" title="Цели" description="Шаги определяют прогресс; связь с накопительным счётом только отображает состояние и не создаёт транзакции."/>
+    <div className="metric-grid"><div className="glass-card metric-card"><div className="metric-card__top">Все цели</div><strong className="metric-card__value">{goals.length}</strong></div><div className="glass-card metric-card"><div className="metric-card__top">Активные</div><strong className="metric-card__value">{goals.filter(g => g.status === 'active').length}</strong></div><div className="glass-card metric-card"><div className="metric-card__top">Завершённые</div><strong className="metric-card__value">{completed}</strong></div></div>
+    {notice && <p className="notice" role="status">{notice}</p>}
+    <GlassCard className="panel-padding" style={{ marginTop: 14 }}><h2 className="section-title">Добавить цель</h2><form className="inline-form" onSubmit={submit}><label className="visually-hidden" htmlFor="goal-title">Новая цель</label><input id="goal-title" className="field" value={title} onChange={e => setTitle(e.target.value)} placeholder="К чему вы стремитесь?" maxLength={180} required/><GoldButton type="submit">Создать</GoldButton></form></GlassCard>
+    <GlassCard className="panel-padding" style={{ marginTop: 14 }}><h2 className="section-title">Ваши цели</h2>
+      {resource.loading ? <div className="loading-state">Загружаем цели…</div> : !goals.length ? <EmptyState title="Нет записей" description="Добавьте первую цель; показатели строятся только по сохранённым данным." icon="goals"/> : <ul className="row-list">{goals.map(goal => {
+        const steps = [...goal.steps].sort((a,b) => a.order-b.order); const percent = steps.length ? Math.round(steps.filter(s => s.completed).length / steps.length * 100) : 0;
+        const saving = savings.find(s => s.id === goal.linkedSavingId);
+        return <li className="data-row goal-row" key={goal.id}><div className="goal-card__header"><div><strong>{goal.title}</strong><small>{statuses[goal.status]} · Приоритет: {priorities[goal.priority]} · Создана {formatDate(goal.createdAt)}</small>{saving && <small>Накопительный счёт: {saving.name} · {formatMoneyMinor(saving.currentMinor, saving.currency)} / {formatMoneyMinor(saving.targetMinor, saving.currency)}</small>}</div><ProgressRing value={percent} max={100} label={`Выполнено ${percent}%`}/></div>
+          <div className="form-actions"><GoldButton variant="quiet" onClick={() => openEdit(goal)}>Изменить цель</GoldButton><GoldButton variant="danger" onClick={() => void deleteGoal(goal)}>Удалить</GoldButton></div>
+          <div className="goal-steps"><strong>Шаги · {percent}%</strong>{steps.length ? steps.map(step => <div className="data-row" key={step.id}><label><input type="checkbox" checked={step.completed} onChange={() => void auraUseCases.toggleGoalStep(goal.id, step.id)}/> {step.title}</label><div className="form-actions"><GoldButton variant="quiet" disabled={step.order === 0} onClick={() => void auraUseCases.moveGoalStep(goal.id, step.id, -1)}>↑</GoldButton><GoldButton variant="quiet" disabled={step.order === steps.length-1} onClick={() => void auraUseCases.moveGoalStep(goal.id, step.id, 1)}>↓</GoldButton></div></div>) : <small>Шагов пока нет — прогресс 0%.</small>}
+            <div className="inline-form"><input className="field" value={stepDraft[goal.id] ?? ''} onChange={e => setStepDraft({ ...stepDraft, [goal.id]: e.target.value })} placeholder="Новый шаг"/><GoldButton variant="secondary" onClick={() => void addStep(goal)}>Добавить шаг</GoldButton></div></div>
+        </li>;
+      })}</ul>}
+    </GlassCard>
+    <Modal open={Boolean(editing)} title="Настроить цель" onClose={() => setEditing(null)}><form className="form-stack" onSubmit={saveEdit}><label className="field-label">Название<input className="field" value={editTitle} onChange={e => setEditTitle(e.target.value)} required/></label><label className="field-label">Статус<select className="field" value={editStatus} onChange={e => setEditStatus(e.target.value as GoalStatus)}>{Object.entries(statuses).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><label className="field-label">Приоритет<select className="field" value={editPriority} onChange={e => setEditPriority(e.target.value as GoalPriority)}>{Object.entries(priorities).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><label className="field-label">Связать с накопительным счётом<select className="field" value={linkedSavingId} onChange={e => setLinkedSavingId(e.target.value)}><option value="">Не связывать</option>{savings.map(s => <option key={s.id} value={s.id}>{s.name} · {s.currency}</option>)}</select></label><p className="field-hint">Связь не перемещает деньги и не создаёт финансовые операции.</p><GoldButton type="submit">Сохранить</GoldButton></form></Modal>
+  </>;
+}

@@ -1,0 +1,52 @@
+.about-collapsible {
+  border: 1px solid rgb(212 175 55 / 34%);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgb(24 21 13 / 82%), rgb(10 10 12 / 92%));
+  box-shadow: 0 0 28px rgb(212 175 55 / 10%);
+  overflow: hidden;
+}
+
+.about-collapsible__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: 1rem 1.15rem;
+  border: 0;
+  color: var(--color-text);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.about-collapsible__trigger:focus-visible,
+.sport-banner--interactive:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+.about-collapsible__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  border: 1px solid rgb(212 175 55 / 42%);
+  border-radius: 50%;
+  color: var(--color-gold-light);
+  text-shadow: 0 0 14px rgb(212 175 55 / 78%);
+}
+
+.about-collapsible__label { display: grid; gap: 0.18rem; }
+.about-collapsible__eyebrow { color: var(--color-gold); font-size: 0.66rem; letter-spacing: 0.16em; }
+.about-collapsible__title { font-family: var(--font-display); font-size: 1.18rem; }
+.about-collapsible__chevron { margin-left: auto; color: var(--color-gold-light); font-size: 1.4rem; transition: transform 180ms ease; }
+.about-collapsible__trigger[aria-expanded="true"] .about-collapsible__chevron { transform: rotate(180deg); }
+.about-collapsible__panel { padding: 0 1.15rem 1.15rem; color: var(--color-muted); line-height: 1.65; }
+.about-collapsible__panel[hidden] { display: none !important; }
+.about-collapsible__panel p { margin: 0 0 0.7rem; }
+.about-collapsible__panel p:last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-collapsible__chevron { transition: none; }
+}

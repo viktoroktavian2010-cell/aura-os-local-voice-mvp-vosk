@@ -1,0 +1,528 @@
+/* Obsidian Gold — glass-dome system.
+   One recipe for every surface: deep dark body, warm gold rim, a soft specular highlight from the top-left,
+   a warm bounce from below and a thin inner bevel, so each element reads as a lens sitting under glass.
+   Loaded after app.css; the weather dome (.dashboard-weather) is the visual reference. */
+
+:root{
+  --glass-rim:rgb(235 190 104 / 70%);
+  --glass-rim-soft:rgb(222 174 91 / 38%);
+  --glass-body:
+    radial-gradient(120% 70% at 28% -8%,rgb(255 255 255 / 20%),transparent 46%),
+    radial-gradient(90% 60% at 50% 125%,rgb(190 120 40 / 36%),transparent 62%),
+    radial-gradient(ellipse at 50% 40%,rgb(46 40 34 / 78%),rgb(12 12 14 / 92%) 70%,rgb(5 6 7 / 95%));
+  --glass-shadow:
+    0 26px 44px rgb(0 0 0 / 52%),
+    0 0 0 3px rgb(10 10 11 / 78%),
+    0 0 0 4px var(--glass-rim-soft),
+    0 0 34px rgb(196 139 61 / 18%),
+    inset 0 3px 8px rgb(255 255 255 / 20%),
+    inset 0 -22px 34px rgb(191 126 48 / 17%),
+    inset 8px 0 18px rgb(0 0 0 / 32%);
+  --glass-glare:linear-gradient(148deg,rgb(255 255 255 / 17%) 0%,rgb(255 255 255 / 3%) 22%,transparent 44%,transparent 76%,rgb(233 178 93 / 9%) 100%);
+}
+
+/* ---------- Page backdrop: depth behind the glass ---------- */
+.app-shell{
+  background:
+    radial-gradient(60% 50% at 82% -6%,rgb(212 175 55 / 14%),transparent 62%),
+    radial-gradient(70% 55% at 50% 118%,rgb(176 104 34 / 18%),transparent 60%),
+    radial-gradient(40% 40% at 8% 60%,rgb(60 44 24 / 30%),transparent 70%),
+    var(--color-bg);
+  background-attachment:fixed;
+}
+
+/* ---------- Persistent left navigation ---------- */
+.sidebar{
+  border-right:1px solid rgb(235 190 104 / 22%);
+  background:
+    linear-gradient(90deg,rgb(255 255 255 / 5%),transparent 22%),
+    radial-gradient(120% 40% at 0% 0%,rgb(212 175 55 / 14%),transparent 70%),
+    rgb(10 10 12 / 80%);
+  box-shadow:inset -1px 0 0 rgb(255 255 255 / 4%),14px 0 40px rgb(0 0 0 / 38%);
+  backdrop-filter:blur(22px) saturate(1.2);
+}
+.sidebar nav{gap:7px}
+.nav-link{
+  position:relative;min-height:46px;border-radius:16px;border:1px solid transparent;
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s;
+}
+.nav-link svg{flex:none;transition:filter .2s,color .2s}
+.nav-link:hover{
+  background:linear-gradient(135deg,rgb(255 255 255 / 7%),rgb(255 255 255 / 1%));
+  border-color:rgb(235 190 104 / 20%);transform:translateX(2px);
+}
+.nav-link.is-active{
+  border-color:rgb(235 190 104 / 55%);color:#ffe9b0;
+  background:
+    radial-gradient(120% 90% at 20% -20%,rgb(255 255 255 / 18%),transparent 55%),
+    linear-gradient(110deg,rgb(212 175 55 / 24%),rgb(212 175 55 / 6%));
+  box-shadow:inset 0 2px 5px rgb(255 255 255 / 14%),inset 0 -10px 18px rgb(191 126 48 / 14%),0 8px 22px rgb(0 0 0 / 34%),0 0 18px rgb(212 175 55 / 14%);
+}
+.nav-link.is-active svg{color:#f3d98e;filter:drop-shadow(0 0 6px rgb(243 217 142 / 55%))}
+
+/* ---------- Dashboard: exactly one screen, never scrolls ---------- */
+.app-shell:has(.dg-screen) .app-frame{display:flex;height:100vh;height:100dvh;min-height:0;flex-direction:column;overflow:hidden}
+.app-shell:has(.dg-screen) .app-main{flex:1 1 auto;width:100%;max-width:none;min-height:0;padding:0;margin:0}
+.app-shell:has(.dg-screen) .app-footer{display:none}
+html:has(.dg-screen),body:has(.dg-screen){overflow:hidden}
+
+.dg-screen{
+  --dome:clamp(88px,17vh,156px);
+  display:grid;height:100%;min-height:0;grid-template-rows:auto minmax(0,1fr) auto;
+  gap:clamp(6px,1.5vh,18px);padding:clamp(10px,2.2vh,28px) clamp(14px,2.4vw,44px) clamp(8px,1.6vh,20px);overflow:hidden;
+}
+.dg-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(10px,2vw,32px);min-width:0;min-height:var(--dome)}
+.dg-header__copy{display:grid;justify-items:start;gap:clamp(2px,.7vh,8px);min-width:0}
+.dg-eyebrow{margin:0;color:var(--color-gold);font-size:clamp(8px,1.3vh,11px);font-weight:650;letter-spacing:.2em}
+.dg-eyebrow span{margin:0 .35em;color:var(--color-muted)}
+.dg-header h1{margin:0;font:500 clamp(20px,4.2vh,44px)/1.05 var(--font-display);letter-spacing:-.035em;color:#f8f1e4;text-shadow:0 2px 24px rgb(243 217 142 / 22%);overflow-wrap:anywhere}
+.dg-header__sub{margin:0;color:#a9a39b;font-size:clamp(9px,1.5vh,12.5px)}
+.dg-online{font-size:clamp(8px,1.3vh,10px)}
+/* The legacy corner placement pinned the dome with position:fixed (it left the header and overlapped content).
+   Here it is an ordinary grid item; only the expanded state stays fixed, exactly as before. */
+.dg-screen .dashboard-weather:not(.is-expanded){--dome:clamp(88px,17vh,156px);position:relative;top:auto;right:auto;z-index:30;margin:0}
+
+/* ---------- Composition: 3 x 2 tiles, the Aura sphere sits in the notch between the two central tiles ---------- */
+@property --g{syntax:'<length>';inherits:true;initial-value:16px}
+@property --D{syntax:'<length>';inherits:true;initial-value:120px}
+@property --Rc{syntax:'<length>';inherits:true;initial-value:70px}
+.dg-main{
+  container-type:size;align-self:center;justify-self:center;width:100%;height:100%;max-width:1320px;max-height:680px;min-height:0;perspective:1400px;
+}
+.dg-grid{
+  --g:clamp(8px,1.6vw,26px);
+  --D:min(calc((100cqw - 2 * var(--g)) / 3 * .46),44cqh);
+  --Rc:calc(var(--D) / 2 + max(9px,var(--g) * .7));
+  display:grid;width:100%;height:100%;gap:var(--g);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+}
+.dg-col,.dg-mid{display:contents}
+.dg-tile--health{grid-column:1;grid-row:1}.dg-tile--analytics{grid-column:1;grid-row:2}
+.dg-tile--finance{grid-column:2;grid-row:1}.dg-tile--day{grid-column:2;grid-row:2}
+.dg-tile--shopping{grid-column:3;grid-row:1}.dg-tile--household{grid-column:3;grid-row:2}
+.dg-core.dashboard-planet-stage{
+  --dashboard-visual-offset-y:0px;
+  grid-column:2;grid-row:1 / 3;z-index:3;position:relative;container-type:size;margin:0;min-height:0;height:auto;align-self:stretch;overflow:visible;pointer-events:none;
+  display:grid;place-items:center;background:none;
+}
+.dg-core .dashboard-sun-system{width:var(--D);max-width:none}
+.dg-core .dashboard-planet-stage__voice{pointer-events:auto}
+.dg-core .dashboard-planet-stage__status{bottom:-6px;max-width:96%;font-size:clamp(9px,1.1vw,12px);padding:.5em 1em;pointer-events:none}
+/* Gold bezel that follows the notch around the sphere */
+.dg-core::before{
+  content:"";position:absolute;z-index:1;left:50%;top:50%;width:calc(var(--Rc) * 2 + 3px);height:calc(var(--Rc) * 2 + 3px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  border:1.5px solid rgb(247 214 142 / 82%);
+  box-shadow:0 0 0 1px rgb(10 10 11 / 80%),0 0 26px rgb(222 174 91 / 34%),inset 0 0 22px rgb(222 174 91 / 22%),inset 0 0 0 5px rgb(10 10 11 / 55%);
+  background:radial-gradient(circle,transparent 62%,rgb(255 224 165 / 8%) 100%);
+}
+/* Central tiles get a circular notch (mask is oversized so their glow is not clipped) */
+.dg-tile--finance,.dg-tile--day{
+  --u:.7cqmin;transform:none;
+  -webkit-mask:radial-gradient(circle at 50% calc(100% - 70px + var(--g) / 2),transparent var(--Rc),#000 calc(var(--Rc) + .8px)) center / calc(100% + 140px) calc(100% + 140px) no-repeat;
+  mask:radial-gradient(circle at 50% calc(100% - 70px + var(--g) / 2),transparent var(--Rc),#000 calc(var(--Rc) + .8px)) center / calc(100% + 140px) calc(100% + 140px) no-repeat;
+  -webkit-mask-clip:no-clip;mask-clip:no-clip;
+}
+.dg-tile--day{
+  -webkit-mask-image:radial-gradient(circle at 50% calc(70px - var(--g) / 2),transparent var(--Rc),#000 calc(var(--Rc) + .8px));
+  mask-image:radial-gradient(circle at 50% calc(70px - var(--g) / 2),transparent var(--Rc),#000 calc(var(--Rc) + .8px));
+}
+.dg-tile--finance:hover,.dg-tile--finance:focus-visible,.dg-tile--day:hover,.dg-tile--day:focus-visible{transform:none}
+/* Content of central tiles keeps clear of the notch */
+.dg-tile--finance .dg-tile__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-bottom:calc(var(--Rc) * .35)}
+.dg-tile--finance .dg-tile__head{grid-column:1 / -1}
+.dg-tile--finance .dg-tile__visual{align-content:center;align-self:center}
+.dg-tile--day .dg-tile__in{padding-top:calc(var(--Rc) - var(--g) / 2 + 3px);grid-template-rows:auto minmax(0,1fr) auto}
+
+/* ---------- Six dome tiles. Content scales with the tile itself (cqmin), so nothing is ever hidden or clipped ---------- */
+.dg-tile{
+  --r:clamp(18px,calc(13 * var(--u,1cqmin)),34px);
+  container-type:size;position:relative;isolation:isolate;display:block;min-width:0;min-height:0;padding:0;overflow:hidden;
+  border:1px solid var(--glass-rim);border-radius:clamp(18px,3.6vh,32px);color:#fff2d2;text-align:left;cursor:pointer;
+  background:var(--glass-body);box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(16px) saturate(1.25);
+  transform:rotateX(3deg);transform-origin:50% 100%;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .3s;
+}
+.dg-tile::before{
+  content:"";position:absolute;inset:5px;z-index:-1;border-radius:calc(clamp(18px,3.6vh,32px) - 5px);pointer-events:none;
+  border:1px solid rgb(255 224 165 / 32%);
+  box-shadow:inset 0 3px 13px rgb(255 255 255 / 11%),inset 0 -13px 24px rgb(202 143 66 / 15%);
+}
+.dg-tile::after{content:"";position:absolute;inset:1px;z-index:2;border-radius:inherit;pointer-events:none;background:var(--glass-glare)}
+.dg-tile:hover,.dg-tile:focus-visible{
+  transform:rotateX(0) translateY(-4px);filter:brightness(1.08);
+  box-shadow:0 34px 52px rgb(0 0 0 / 56%),0 0 0 3px rgb(10 10 11 / 80%),0 0 0 4px rgb(242 202 126 / 62%),0 0 44px rgb(211 158 77 / 30%),inset 0 3px 9px rgb(255 255 255 / 24%),inset 0 -22px 34px rgb(191 126 48 / 22%),inset 8px 0 18px rgb(0 0 0 / 30%);
+}
+.dg-tile:active{transform:rotateX(0) translateY(-2px) scale(.985)}
+.dg-tile__in{
+  position:absolute;inset:0;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;
+  gap:calc(2.4 * var(--u,1cqmin));padding:calc(7 * var(--u,1cqmin)) calc(9 * var(--u,1cqmin)) calc(7.5 * var(--u,1cqmin));min-width:0;
+}
+.dg-tile__head{display:flex;align-items:center;gap:calc(3.6 * var(--u,1cqmin));min-width:0}
+.dg-tile__icon{
+  display:grid;width:max(22px,calc(19 * var(--u,1cqmin)));height:max(22px,calc(19 * var(--u,1cqmin)));flex:none;place-items:center;border-radius:50%;color:#ffe9b0;
+  border:1px solid rgb(255 224 165 / 55%);
+  background:radial-gradient(circle at 32% 24%,rgb(255 255 255 / 38%),transparent 38%),radial-gradient(circle at 50% 110%,rgb(212 150 60 / 45%),transparent 60%),rgb(24 20 15 / 90%);
+  box-shadow:0 6px 12px rgb(0 0 0 / 50%),inset 0 2px 4px rgb(255 255 255 / 26%),inset 0 -6px 10px rgb(191 126 48 / 25%);
+  transition:transform .3s;
+}
+.dg-tile__icon svg{width:56%;height:56%}
+.dg-tile:hover .dg-tile__icon{transform:translateY(-2px) scale(1.06)}
+.dg-tile__title{min-width:0;flex:1;overflow:hidden;color:#f0dfad;font-size:max(8px,calc(6.4 * var(--u,1cqmin)));font-weight:650;letter-spacing:.14em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.dg-tile__go{color:rgb(243 217 142 / 70%);font-size:max(10px,calc(8 * var(--u,1cqmin)));transition:transform .3s,color .3s}
+.dg-tile:hover .dg-tile__go{transform:translate(2px,-2px);color:#ffe9b0}
+.dg-tile__body{display:grid;align-content:center;gap:calc(1.2 * var(--u,1cqmin));min-width:0}
+.dg-tile__value{
+  display:flex;align-items:baseline;gap:.3em;min-width:0;overflow:hidden;white-space:nowrap;
+  font:500 max(16px,calc(22 * var(--u,1cqmin)))/1 var(--font-sans);letter-spacing:-.045em;color:#fff4de;font-variant-numeric:tabular-nums;
+  text-shadow:0 2px 18px rgb(255 221 174 / 28%),0 6px 14px rgb(0 0 0 / 45%);
+}
+.dg-tile__value small{font-size:max(8px,.36em);font-weight:600;letter-spacing:.04em;color:#d8bd8c;text-shadow:none}
+.dg-tile__caption{overflow:hidden;color:#b9ac92;font-size:max(7.5px,calc(5.9 * var(--u,1cqmin)));line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.dg-tile__visual{display:grid;gap:calc(1.6 * var(--u,1cqmin));min-width:0;align-content:end}
+.dg-tile__visual--row{grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-content:start;gap:calc(3.6 * var(--u,1cqmin))}
+.dg-tile__note{overflow:hidden;color:#a99a80;font-size:max(7px,calc(5.4 * var(--u,1cqmin)));line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.dg-tile__visual--row .dg-tile__note{white-space:normal}
+.dg-tile__line{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;align-items:center;gap:calc(2.4 * var(--u,1cqmin));font-size:max(7px,calc(5.4 * var(--u,1cqmin)));color:#b9ac92;white-space:nowrap}
+.dg-tile__line b{font-weight:600;color:#d8bd8c}
+.dg-tile__line em{font-style:normal;color:#fff0cf;font-variant-numeric:tabular-nums}
+.dg-tile__chips{grid-auto-flow:column;justify-content:start;gap:calc(2.4 * var(--u,1cqmin))}
+.dg-tile__chips span{padding:.35em .9em;border:1px solid rgb(235 190 104 / 38%);border-radius:999px;background:rgb(255 255 255 / 5%);color:#f0dfad;font-size:max(7px,calc(5.4 * var(--u,1cqmin)));white-space:nowrap;box-shadow:inset 0 1px 2px rgb(255 255 255 / 12%)}
+.dg-ring{width:max(22px,calc(17 * var(--u,1cqmin)));height:max(22px,calc(17 * var(--u,1cqmin)));flex:none;filter:drop-shadow(0 0 8px rgb(243 217 142 / 40%))}
+.dg-spark{display:block;width:100%;height:max(16px,calc(15 * var(--u,1cqmin)));filter:drop-shadow(0 4px 8px rgb(0 0 0 / 40%))}
+.dg-meter{display:block;height:max(4px,calc(2.6 * var(--u,1cqmin)));overflow:hidden;border-radius:999px;background:rgb(255 255 255 / 9%);box-shadow:inset 0 1px 3px rgb(0 0 0 / 55%)}
+.dg-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c9962f,#f3d98e);box-shadow:0 0 10px rgb(243 217 142 / 40%)}
+.dg-meter--green i{background:linear-gradient(90deg,#2fa77f,#7be6c0)}
+.dg-meter--red i{background:linear-gradient(90deg,#b9534f,#f0a39d)}
+
+/* ---------- Bottom quick actions: Голос · Режим · Ещё ---------- */
+.dg-dock{display:grid;justify-items:center;gap:clamp(2px,.6vh,8px);min-width:0;padding-top:clamp(8px,1.6vh,18px)}
+.dg-bar{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,40px);
+  width:min(100%,560px);padding:clamp(6px,1.2vh,12px) clamp(14px,2vw,28px);
+  border:1px solid var(--glass-rim);border-radius:999px;background:var(--glass-body);box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(16px) saturate(1.25);
+}
+.dg-bar::after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:var(--glass-glare)}
+.dg-action{
+  position:relative;z-index:1;display:grid;justify-items:center;gap:3px;min-width:clamp(48px,6vw,72px);padding:2px 4px;border:0;background:transparent;color:#d8bd8c;cursor:pointer;
+  transition:transform .25s,color .25s;
+}
+.dg-action small{font-size:clamp(8px,1.3vh,11.5px);letter-spacing:.04em;white-space:nowrap}
+.dg-action__dome{
+  display:grid;width:clamp(30px,5.4vh,46px);height:clamp(30px,5.4vh,46px);place-items:center;border-radius:50%;color:#ffe9b0;
+  border:1px solid rgb(255 224 165 / 55%);
+  background:radial-gradient(circle at 32% 24%,rgb(255 255 255 / 36%),transparent 40%),radial-gradient(circle at 50% 112%,rgb(212 150 60 / 42%),transparent 60%),rgb(24 20 15 / 92%);
+  box-shadow:0 8px 14px rgb(0 0 0 / 50%),0 0 0 2px rgb(10 10 11 / 80%),0 0 0 3px rgb(222 174 91 / 30%),inset 0 2px 4px rgb(255 255 255 / 24%),inset 0 -7px 11px rgb(191 126 48 / 24%);
+  transition:transform .25s,box-shadow .25s;
+}
+.dg-sun{font-size:clamp(16px,2.8vh,22px);line-height:1}
+.dg-action:hover{color:#ffe9b0;transform:translateY(-3px)}
+.dg-action:hover .dg-action__dome{box-shadow:0 12px 18px rgb(0 0 0 / 54%),0 0 0 2px rgb(10 10 11 / 80%),0 0 0 3px rgb(242 202 126 / 60%),0 0 22px rgb(211 158 77 / 40%),inset 0 2px 4px rgb(255 255 255 / 28%),inset 0 -7px 11px rgb(191 126 48 / 28%)}
+.dg-action:active{transform:translateY(-1px) scale(.96)}
+.dg-orb{
+  position:relative;z-index:2;display:grid;justify-items:center;align-content:center;flex:none;gap:1px;
+  width:clamp(52px,9.4vh,80px);height:clamp(52px,9.4vh,80px);margin-block:clamp(-16px,-1.8vh,-8px);padding:0;border-radius:50%;
+  border:1px solid rgb(255 232 170 / 85%);color:#fff6dc;cursor:pointer;overflow:hidden;
+  background:radial-gradient(circle at 34% 24%,rgb(255 255 255 / 55%),transparent 32%),radial-gradient(circle at 50% 70%,#f6a331 0%,#df6b1e 46%,#7a2a10 82%,#1b0b07 100%);
+  box-shadow:0 14px 24px rgb(0 0 0 / 55%),0 0 0 3px rgb(10 10 11 / 85%),0 0 0 4px rgb(242 202 126 / 55%),0 0 30px rgb(255 151 43 / 40%),inset 0 3px 8px rgb(255 244 194 / 45%),inset 0 -14px 22px rgb(80 20 6 / 55%);
+  transition:transform .25s,box-shadow .25s,filter .25s;
+}
+.dg-orb__core{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(148deg,rgb(255 255 255 / 30%) 0%,transparent 40%)}
+.dg-orb__icon{position:relative;display:grid;place-items:center;filter:drop-shadow(0 2px 4px rgb(60 14 4 / 70%))}
+.dg-orb small{position:relative;font-size:clamp(8px,1.3vh,10.5px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgb(60 14 4 / 80%)}
+.dg-orb:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.1)}
+.dg-orb:active{transform:scale(.97)}
+.dg-orb.is-listening{animation:dg-orb-pulse 1.5s ease-in-out infinite alternate}
+@keyframes dg-orb-pulse{to{box-shadow:0 14px 24px rgb(0 0 0 / 55%),0 0 0 3px rgb(10 10 11 / 85%),0 0 0 4px rgb(255 232 170 / 85%),0 0 56px rgb(255 170 60 / 75%),inset 0 3px 8px rgb(255 244 194 / 55%),inset 0 -14px 22px rgb(80 20 6 / 45%)}}
+.dg-more-wrap{position:relative}
+.dg-more-menu{
+  position:absolute;right:0;bottom:calc(100% + 16px);z-index:40;display:grid;width:max-content;min-width:210px;max-width:80vw;gap:3px;padding:8px;
+  border:1px solid var(--glass-rim);border-radius:20px;background-color:rgb(12 12 13 / 96%);
+  box-shadow:0 22px 44px rgb(0 0 0 / 60%),inset 0 2px 6px rgb(255 255 255 / 14%);backdrop-filter:blur(18px);
+}
+.dg-more-menu button{display:flex;min-height:40px;align-items:center;justify-content:space-between;gap:16px;padding:0 14px;border:0;border-radius:13px;background:transparent;color:#f0dfad;font-size:13px;text-align:left;cursor:pointer}
+.dg-more-menu button:hover{background:rgb(235 190 104 / 14%)}
+.dg-local{margin:0;font-size:clamp(8px,1.2vh,10.5px);color:#8f8a80;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;max-width:100%}
+.dg-local i{flex:none}
+
+/* ---------- Weather dome lives under the left navigation (desktop) ---------- */
+@media(min-width:681px){
+  .dg-screen .dashboard-weather:not(.is-expanded){
+    --dome:clamp(84px,14vh,140px);
+    position:fixed;z-index:35;top:auto;right:auto;margin:0;
+    left:calc(126px - var(--dome) / 2);bottom:clamp(56px,8vh,72px);
+  }
+  .app-shell:has(.sidebar.is-collapsed) .dg-screen .dashboard-weather:not(.is-expanded){left:96px}
+  .dg-header{grid-template-columns:minmax(0,1fr);justify-items:center;min-height:0}
+  .dg-header__copy{justify-items:center;text-align:center}
+}
+@media(max-height:820px) and (min-width:681px){
+  .sidebar nav{gap:3px}.nav-link{min-height:38px}
+}
+
+/* ---------- Phone: same idea, central tiles span the width and the sphere sits between them ---------- */
+@media(max-width:680px){
+  .app-shell:has(.dg-screen) .app-frame{height:calc(100dvh - 72px)}
+  .dg-screen{--dome:clamp(64px,10vh,92px);gap:6px;padding:10px 12px 6px}
+  .dg-screen .dashboard-weather:not(.is-expanded){--dome:clamp(64px,10vh,92px)}
+  .dg-header{grid-template-columns:var(--dome) minmax(0,1fr) var(--dome);min-height:var(--dome)}
+  .dg-header__copy{grid-column:2;justify-items:center;text-align:center;gap:2px}
+  .dg-header .dashboard-weather{grid-column:3;grid-row:1;justify-self:end}
+  .dg-header h1{font-size:clamp(17px,5.4vw,24px);line-height:1.1}
+  .dg-main{max-height:none}
+  .dg-grid{
+    --g:7px;--D:min(30cqw,17cqh);
+    grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));
+  }
+  .dg-tile--finance{grid-column:1 / -1;grid-row:1}
+  .dg-tile--day{grid-column:1 / -1;grid-row:2}
+  .dg-tile--health{grid-column:1;grid-row:3}.dg-tile--analytics{grid-column:2;grid-row:3}
+  .dg-tile--shopping{grid-column:1;grid-row:4}.dg-tile--household{grid-column:2;grid-row:4}
+  .dg-core.dashboard-planet-stage{grid-column:1 / -1;grid-row:1 / 3}
+  .dg-tile--finance .dg-tile__in,.dg-tile--day .dg-tile__in{
+    --u:.62cqmin;grid-template-columns:minmax(0,1fr) calc(var(--Rc) * 2 - 6px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+    padding:9px 12px;gap:4px 0;
+  }
+  .dg-tile--finance .dg-tile__head,.dg-tile--day .dg-tile__head{grid-column:1;grid-row:1}
+  .dg-tile--finance .dg-tile__body,.dg-tile--day .dg-tile__body{grid-column:1;grid-row:2;align-content:start}
+  .dg-tile--finance .dg-tile__visual,.dg-tile--day .dg-tile__visual{grid-column:3;grid-row:1 / 3;align-self:center}
+  .dg-tile--finance .dg-tile__caption,.dg-tile--day .dg-tile__caption,.dg-tile--finance .dg-tile__note,.dg-tile--day .dg-tile__note{white-space:normal;overflow:visible;text-overflow:clip}
+  .dg-eyebrow{font-size:7.5px;letter-spacing:.14em;white-space:nowrap}
+  .dg-tile{border-radius:20px}
+  .dg-tile::before{border-radius:15px}
+  .dg-bar{padding:6px 10px;gap:6px}
+  .dg-dock{padding-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.dg-tile,.dg-orb,.dg-action,.dg-action__dome,.nav-link{transition:none}.dg-orb.is-listening{animation:none}.dg-tile{transform:none}}
+
+/* Inner screens share the same glass recipe, a notch calmer than the dashboard domes. */
+.glass-card{
+  border-color:rgb(235 190 104 / 24%);
+  background:radial-gradient(120% 70% at 20% -10%,rgb(255 255 255 / 8%),transparent 50%),radial-gradient(90% 60% at 50% 125%,rgb(190 120 40 / 12%),transparent 60%),rgb(16 16 19 / 82%);
+  box-shadow:0 18px 40px rgb(0 0 0 / 40%),inset 0 2px 5px rgb(255 255 255 / 8%),inset 0 -14px 24px rgb(191 126 48 / 7%);
+}
+
+/* The weather dome sits above the (translucent) sidebar on the dashboard */
+@media(min-width:681px){.app-shell:has(.dg-screen) .sidebar{z-index:1}}
+.dg-header .dg-online{position:static;justify-self:center;margin:0;transform:none}
+
+/* ---------- Consistent dashboard tiles ---------- */
+.dg-tile__in{
+  padding-top:calc(var(--Rc) - var(--g) / 2 + 3px);
+}
+.dg-tile__title{
+  font-size:clamp(10px,1.3vh,12px);
+  font-weight:700;
+  letter-spacing:.12em;
+  line-height:1.15;
+  text-transform:uppercase;
+}
+.dg-tile__icon{
+  width:clamp(24px,3.6vh,32px);
+  height:clamp(24px,3.6vh,32px);
+}
+.dg-tile__caption,.dg-tile__note{
+  color:#d0c5b0;
+  font-size:11px;
+  line-height:1.35;
+}
+.dg-tile__in::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  right:calc(9 * var(--u,1cqmin));
+  bottom:calc(7 * var(--u,1cqmin));
+  left:calc(9 * var(--u,1cqmin));
+  height:2px;
+  border-radius:999px;
+  background:linear-gradient(90deg,transparent 0%,#bd8d31 10%,#ffe6a1 50%,#bd8d31 90%,transparent 100%);
+  box-shadow:0 0 10px rgb(237 201 90 / 42%);
+  pointer-events:none;
+}
+@media(max-width:680px){
+  .dg-tile__in{padding:9px 12px}
+}
+
+/* ---------- Bottom indicators: compact single-line gold capsules ---------- */
+.dg-tile--health .dg-tile__visual,
+.dg-tile--finance .dg-tile__visual,
+.dg-tile--shopping .dg-tile__visual,
+.dg-tile--day .dg-tile__visual{
+  gap:6px;
+  padding-bottom:4px;
+}
+.dg-tile--health .dg-tile__note,
+.dg-tile--finance .dg-tile__note,
+.dg-tile--shopping .dg-tile__note,
+.dg-tile--day .dg-tile__note{
+  display:inline-flex;
+  align-items:center;
+  justify-self:center;
+  width:max-content;
+  max-width:100%;
+  margin-inline:auto;
+  padding:6px 10px;
+  border:1px solid rgb(235 190 104 / 56%);
+  border-radius:999px;
+  background:linear-gradient(135deg,rgb(189 141 49 / 27%),rgb(72 49 15 / 56%));
+  box-shadow:inset 0 1px rgb(255 239 194 / 14%),0 0 10px rgb(237 201 90 / 12%);
+  color:#f6e5b7;
+  font-size:11px;
+  font-weight:600;
+  line-height:1.15;
+  justify-content:center;
+  text-align:center;
+  white-space:nowrap;
+  overflow:visible;
+  text-overflow:clip;
+}
+.dg-tile--health .dg-tile__visual--row .dg-tile__note{white-space:nowrap}
+.dg-tile--finance .dg-tile__line{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  padding:5px 8px;
+  border:1px solid rgb(235 190 104 / 56%);
+  border-radius:999px;
+  background:linear-gradient(135deg,rgb(189 141 49 / 27%),rgb(72 49 15 / 56%));
+  box-shadow:inset 0 1px rgb(255 239 194 / 14%),0 0 10px rgb(237 201 90 / 12%);
+  grid-template-columns:2.8em minmax(4px,1fr) auto;
+  gap:5px;
+  font-size:10px;
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:visible;
+  text-overflow:clip;
+}
+.dg-tile--finance .dg-tile__line b,
+.dg-tile--finance .dg-tile__line em{white-space:nowrap;text-align:center}
+.dg-tile--household .dg-tile__chips{width:100%;box-sizing:border-box;justify-content:center;justify-items:center}
+.dg-tile--household .dg-tile__chips span{padding:.3em .55em;font-size:max(7px,calc(4.9 * var(--u,1cqmin)));text-align:center}
+/* Пустое состояние: крупная однострочная подпись остаётся на прежнем уровне над сферой. */
+.dg-tile--finance .dg-tile__body:has(.dg-tile__finance-empty){grid-column:1 / -1;grid-template-columns:minmax(0,1fr);align-content:start}
+.dg-tile--finance .dg-tile__body:has(.dg-tile__finance-empty) ~ .dg-tile__visual{display:none}
+.dg-tile--finance .dg-tile__body:has(.dg-tile__finance-empty) .dg-tile__value{display:none}
+.dg-tile--finance .dg-tile__finance-empty{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  justify-self:center;
+  margin-inline:0;
+  border:1px solid #D4AF37;
+  border-radius:12px;
+  padding:4px 2mm;
+  color:#f6e5b7;
+  font-size:15px;
+  font-family:inherit;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  position:static;
+  transform:none;
+  text-align:center;
+}
+@media(max-width:680px){
+  .dg-tile--health .dg-tile__note,
+  .dg-tile--finance .dg-tile__note,
+  .dg-tile--shopping .dg-tile__note,
+  .dg-tile--day .dg-tile__note{padding:4px 6px;font-size:9px}
+  .dg-tile--finance .dg-tile__line{grid-template-columns:2.5em minmax(4px,1fr) auto;gap:4px;padding:3px 5px;font-size:8px}
+  .dg-tile--day .dg-tile__note{padding:3px 5px;font-size:8.5px}
+}
+/* Узкие невысокие экраны: пустая карточка «Финансы» поджимает шапку, чтобы подпись не уходила под сферу. */
+@media(max-width:380px){
+  .dg-tile--finance .dg-tile__in:has(.dg-tile__finance-empty){padding-top:4px;row-gap:1px}
+  .dg-tile--finance .dg-tile__in:has(.dg-tile__finance-empty) .dg-tile__icon{width:22px;height:22px}
+}
+
+
+/* Calendar: one focused surface for month navigation, important dates and reminders. */
+.calendar-shell{display:grid;gap:22px;max-width:1100px;margin-inline:auto}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.calendar-month-heading h2{margin:4px 0 0;text-transform:capitalize;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em}
+.calendar-toolbar__actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.calendar-notification-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 15px;border:1px solid rgb(235 190 104 / 26%);border-radius:14px;background:rgb(11 12 14 / 42%)}
+.calendar-notification-bar p{margin:0;color:var(--color-text-muted,#c7c2b8);font-size:13px;line-height:1.45}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.calendar-weekday{padding:4px 0 8px;text-align:center;color:var(--color-text-muted,#c7c2b8);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.calendar-day{position:relative;display:flex;min-width:0;min-height:64px;align-items:flex-start;justify-content:flex-start;padding:11px;border:1px solid rgb(235 190 104 / 18%);border-radius:13px;background:rgb(8 9 10 / 44%);color:var(--color-text,#f5f0e5);font:inherit;text-align:left;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.calendar-day:hover{border-color:rgb(235 190 104 / 66%);transform:translateY(-1px)}
+.calendar-day.is-outside{opacity:.42}
+.calendar-day.is-today span{color:#f2ce79;font-weight:800}
+.calendar-day.is-selected{border-color:#d4af37;background:linear-gradient(145deg,rgb(189 141 49 / 28%),rgb(12 12 14 / 76%));box-shadow:inset 0 0 0 1px rgb(235 190 104 / 28%),0 0 14px rgb(196 139 61 / 12%)}
+.calendar-day i{position:absolute;right:9px;bottom:7px;display:grid;min-width:19px;height:19px;place-items:center;border-radius:999px;background:rgb(212 175 55 / 21%);color:#f4d889;font-size:10px;font-style:normal;font-weight:700}
+.calendar-agenda{border-top:1px solid rgb(235 190 104 / 20%);padding-top:18px}
+.calendar-agenda__heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.calendar-agenda__heading h3{margin:4px 0 0;text-transform:capitalize;font-size:19px}
+.calendar-empty{margin:0;padding:17px;border:1px dashed rgb(235 190 104 / 28%);border-radius:12px;color:var(--color-text-muted,#c7c2b8);text-align:center}
+.calendar-event-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.calendar-event{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgb(235 190 104 / 18%);border-radius:13px;background:rgb(8 9 10 / 38%)}
+.calendar-event.is-done{opacity:.65}
+.calendar-event__time{color:#f2ce79;font-variant-numeric:tabular-nums;font-weight:700}
+.calendar-event__body{display:grid;gap:4px;min-width:0}
+.calendar-event__body strong{overflow-wrap:anywhere}
+.calendar-event__body small{color:var(--color-text-muted,#c7c2b8);font-size:11px}
+.calendar-event__actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.calendar-event-form{min-width:min(440px,calc(100vw - 48px))}
+@media(max-width:680px){
+  .calendar-shell{gap:16px;padding:16px!important}
+  .calendar-toolbar{align-items:flex-start;flex-direction:column}
+  .calendar-toolbar__actions{width:100%;justify-content:flex-start}
+  .calendar-toolbar__actions .gold-button:last-child{margin-left:auto}
+  .calendar-notification-bar{align-items:flex-start;flex-direction:column}
+  .calendar-grid{gap:4px}
+  .calendar-day{min-height:49px;padding:7px;border-radius:9px;font-size:13px}
+  .calendar-day i{right:4px;bottom:4px;min-width:15px;height:15px;font-size:9px}
+  .calendar-weekday{font-size:9px;letter-spacing:.03em}
+  .calendar-event{grid-template-columns:48px minmax(0,1fr);gap:8px;padding:10px}
+  .calendar-event__actions{grid-column:2;justify-content:flex-start}
+  .calendar-agenda__heading h3{font-size:16px}
+  .calendar-event-form{min-width:0}
+}
+
+
+/* Weekends use classic bright yellow; public holidays use clean vivid red. */
+.calendar-weekday.is-weekend{color:var(--color-yellow-bright)}
+.calendar-day.is-weekend:not(.is-holiday){border-color:rgb(255 215 0 / 66%);background:linear-gradient(145deg,rgb(255 215 0 / 23%),rgb(8 9 10 / 48%))}
+.calendar-day.is-weekend:not(.is-holiday) span{color:var(--color-yellow-bright)}
+.calendar-day__holiday{display:block;max-width:100%;padding-right:18px;color:var(--color-error);font-size:8px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calendar-day.is-holiday{border-color:rgb(229 57 53 / 78%);background:linear-gradient(145deg,rgb(229 57 53 / 25%),rgb(13 9 11 / 58%))}
+.calendar-day.is-holiday span,.calendar-day.is-holiday .calendar-day__holiday{color:var(--color-error)}
+.calendar-day.is-holiday i{background:rgb(229 57 53 / 48%);color:#fff}
+.calendar-day.is-holiday.is-selected{border-color:var(--color-error);background:linear-gradient(145deg,rgb(229 57 53 / 38%),rgb(16 9 11 / 82%));box-shadow:inset 0 0 0 1px rgb(229 57 53 / 45%),0 0 16px rgb(229 57 53 / 34%)}
+.calendar-day.is-holiday.is-today span{color:var(--color-error)}
+.calendar-holiday-note{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:10px 13px;border:1px solid rgb(229 57 53 / 65%);border-radius:11px;background:rgb(229 57 53 / 20%);color:var(--color-error)}
+.calendar-holiday-note span{color:var(--color-error);font-size:9px;font-weight:800;letter-spacing:.1em}
+.calendar-holiday-note strong{font-size:13px}
+@media(max-width:680px){
+  .calendar-day__holiday{padding-right:14px;font-size:6.5px}
+}
+
+
+/* Contrast refinement for calendar typography on the dark glass surface. */
+.calendar-weekday{color:#fff4dc;text-shadow:0 1px 5px rgb(255 226 177 / 18%)}
+.calendar-weekday.is-weekend{color:var(--color-yellow-bright);text-shadow:0 0 9px rgb(255 215 0 / 38%)}
+.calendar-day{color:#fff9ef;font-weight:700;text-shadow:0 1px 5px rgb(255 239 214 / 15%)}
+.calendar-day.is-outside{opacity:1;border-color:rgb(196 205 219 / 24%);background:rgb(19 21 26 / 65%);color:#d5dbe5}
+.calendar-day.is-outside span{color:#d5dbe5}
+.calendar-day.is-weekend:not(.is-holiday) span{color:var(--color-yellow-bright);text-shadow:0 0 9px rgb(255 215 0 / 38%)}
+.calendar-day.is-today:not(.is-holiday) span{color:#ffe18a;text-shadow:0 0 10px rgb(242 197 91 / 42%)}
+.calendar-day.is-holiday span,.calendar-day.is-holiday .calendar-day__holiday{color:var(--color-error);text-shadow:0 0 10px rgb(229 57 53 / 42%)}
+.calendar-day__holiday{font-size:9px;font-weight:800}
+.calendar-day i{border:1px solid rgb(255 218 125 / 72%);background:rgb(191 136 27 / 44%);color:#fff0bd;box-shadow:0 0 8px rgb(255 196 71 / 24%)}
+.calendar-day.is-holiday i{border-color:var(--color-error);background:rgb(229 57 53 / 58%);color:#fff}
+.calendar-day.is-holiday.is-selected{border-color:var(--color-error);box-shadow:inset 0 0 0 1px rgb(229 57 53 / 55%),0 0 18px rgb(229 57 53 / 38%)}
+.calendar-holiday-note{border-color:rgb(229 57 53 / 72%);background:rgb(229 57 53 / 25%);color:#fff}
+.calendar-holiday-note span{color:var(--color-error)}
+.calendar-event__time{color:#ffd27b;text-shadow:0 0 7px rgb(242 197 91 / 20%)}
+.calendar-event__body small{color:#e2ddd3}
+@media(max-width:680px){
+  .calendar-day__holiday{font-size:7px}
+}
+.dg-greeting-trigger{justify-self:start;margin-top:4px;padding:4px 9px;border:1px solid rgb(243 217 142 / 42%);border-radius:999px;color:#f3d98e;background:rgb(212 175 55 / 8%);font-size:10px;line-height:1.2;cursor:pointer;transition:background .16s ease,border-color .16s ease}
+.dg-greeting-trigger:hover,.dg-greeting-trigger:focus-visible{border-color:#f3d98e;background:rgb(212 175 55 / 17%)}
+.dg-greeting-trigger:focus-visible{outline:2px solid #fff0bd;outline-offset:3px}

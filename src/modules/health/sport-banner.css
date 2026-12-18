@@ -1,0 +1,124 @@
+.sport-direction {
+  display: grid;
+  grid-template-rows: 40fr 60fr;
+  min-height: 18rem;
+  gap: var(--space-4);
+}
+
+.sport-banner {
+  position: relative;
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgb(212 175 55 / 38%);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  background: #111116;
+  box-shadow: 0 0 24px rgb(212 175 55 / 9%);
+  isolation: isolate;
+}
+
+.sport-banner--interactive { width: 100%; padding: 0; text-align: left; cursor: pointer; }
+.sport-banner__image, .sport-banner__scrim { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sport-banner__image { z-index: -3; object-fit: cover; }
+.sport-banner__scrim { z-index: -2; background: linear-gradient(90deg, rgb(4 4 6 / 88%), rgb(4 4 6 / 30%) 58%, rgb(4 4 6 / 65%)); }
+.sport-banner::after { content: ''; position: absolute; inset: 0.4rem; z-index: -1; border: 1px solid rgb(243 229 171 / 17%); border-radius: calc(var(--radius-lg) - 0.35rem); pointer-events: none; }
+.sport-banner__accent { position: absolute; top: 1rem; right: 1rem; padding: 0.34rem 0.62rem; border: 1px solid rgb(212 175 55 / 45%); border-radius: 999px; color: var(--color-gold-light); background: rgb(12 11 8 / 68%); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.sport-banner__copy { position: absolute; right: 1.25rem; bottom: 1.15rem; left: 1.25rem; display: grid; gap: 0.28rem; }
+.sport-banner__copy strong { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.65rem); }
+.sport-banner__copy span { max-width: 32rem; color: rgb(245 245 245 / 75%); font-size: 0.82rem; }
+
+.sport-direction--single { grid-template-rows: 1fr; }
+
+.running-section { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+.running-section__banner { position: relative; min-height: clamp(15rem, 32vw, 25rem); }
+.running-section__banner .sport-banner { height: 100%; }
+.running-section__toggle { position: absolute; z-index: 3; right: 1rem; bottom: 1rem; display: grid; width: 2.35rem; height: 2.35rem; place-items: center; padding: 0; border: 1px solid rgb(243 229 171 / 42%); border-radius: 50%; color: var(--color-gold-light); background: rgb(10 10 12 / 78%); box-shadow: 0 0 16px rgb(212 175 55 / 22%); cursor: pointer; }
+.running-section__toggle:hover { background: rgb(212 175 55 / 18%); }
+.running-section__toggle:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+.running-section__toggle span { display: block; font-size: 1.2rem; line-height: 1; transition: transform 260ms ease; }
+.running-section__toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+.running-training { max-height: 0; overflow: hidden; padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--radius-lg); opacity: 0; background: linear-gradient(135deg, rgb(25 22 14 / 80%), rgb(12 12 16 / 92%)); pointer-events: none; transition: max-height 420ms ease, padding 420ms ease, border-color 420ms ease, opacity 260ms ease; }
+.running-training.is-open { max-height: 60rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-color: rgb(212 175 55 / 24%); opacity: 1; pointer-events: auto; }
+.running-training__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.running-training__heading .section-title { margin-bottom: 0; }
+.running-plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.running-plan__week { padding: 0.85rem; border: 1px solid rgb(255 255 255 / 8%); border-radius: var(--radius-md); background: rgb(255 255 255 / 3%); }
+.running-plan__meta { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.running-plan__meta strong { color: var(--color-gold-light); font-family: var(--font-display); font-size: 1rem; }
+.running-plan__meta span { color: var(--color-muted); font-size: 0.7rem; text-align: right; }
+.running-plan__track { height: 0.35rem; margin: 0.7rem 0; overflow: hidden; border-radius: 999px; background: rgb(255 255 255 / 8%); }
+.running-plan__track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light)); box-shadow: 0 0 12px rgb(212 175 55 / 45%); }
+.running-plan__sessions { display: grid; gap: 0.35rem; margin: 0; padding: 0; color: var(--color-muted); font-size: 0.72rem; list-style: none; }
+.running-plan__sessions li::before { margin-right: 0.4rem; color: var(--color-gold); content: '•'; }
+
+.fitness-section { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+.fitness-section__banner { position: relative; min-height: clamp(15rem, 32vw, 25rem); }
+.fitness-section__banner .sport-banner { height: 100%; }
+.fitness-section__toggle { position: absolute; z-index: 3; right: 1rem; bottom: 1rem; display: grid; width: 2.35rem; height: 2.35rem; place-items: center; padding: 0; border: 1px solid rgb(243 229 171 / 42%); border-radius: 50%; color: var(--color-gold-light); background: rgb(10 10 12 / 78%); box-shadow: 0 0 16px rgb(212 175 55 / 22%); cursor: pointer; }
+.fitness-section__toggle:hover { background: rgb(212 175 55 / 18%); }
+.fitness-section__toggle:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+.fitness-section__toggle span { display: block; font-size: 1.2rem; line-height: 1; transition: transform 260ms ease; }
+.fitness-section__toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+.fitness-training { max-height: 0; overflow: hidden; padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--radius-lg); opacity: 0; background: linear-gradient(135deg, rgb(25 22 14 / 80%), rgb(12 12 16 / 92%)); pointer-events: none; transition: max-height 460ms ease, padding 460ms ease, border-color 460ms ease, opacity 260ms ease; }
+.fitness-training.is-open { max-height: 180rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-color: rgb(212 175 55 / 24%); opacity: 1; pointer-events: auto; }
+.fitness-training__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.fitness-training__heading .section-title { margin-bottom: 0; }
+.fitness-plan { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.fitness-plan__week { padding: 1rem; border: 1px solid rgb(255 255 255 / 8%); border-radius: var(--radius-md); background: rgb(255 255 255 / 3%); }
+.fitness-plan__week-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.8rem; }
+.fitness-plan__week-heading strong { color: var(--color-gold-light); font-family: var(--font-display); font-size: 1.05rem; }
+.fitness-plan__week-heading span { color: var(--color-muted); font-size: 0.72rem; text-align: right; }
+.fitness-plan__method { margin: 0 0 0.75rem; color: var(--color-muted); font-size: 0.72rem; line-height: 1.5; }
+.fitness-plan__schedule { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; margin: 0 0 0.8rem; padding: 0; color: rgb(245 245 245 / 78%); font-size: 0.68rem; list-style: none; }
+.fitness-plan__schedule li { padding: 0.55rem 0.6rem; border-left: 2px solid rgb(212 175 55 / 55%); background: rgb(212 175 55 / 7%); }
+.fitness-plan__groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
+.fitness-plan__group { padding: 0.8rem; border: 1px solid rgb(212 175 55 / 16%); border-radius: var(--radius-sm); background: rgb(0 0 0 / 14%); }
+.fitness-plan__group h3 { margin: 0 0 0.55rem; color: var(--color-gold-light); font-family: var(--font-display); font-size: 0.95rem; }
+.fitness-plan__group ul { display: grid; gap: 0.4rem; margin: 0; padding: 0; color: var(--color-muted); font-size: 0.7rem; list-style: none; }
+.fitness-plan__group li::before { margin-right: 0.35rem; color: var(--color-gold); content: '•'; }
+
+.nutrition-section { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+.nutrition-section__banner { position: relative; min-height: clamp(15rem, 32vw, 25rem); }
+.nutrition-section__banner .sport-banner { height: 100%; }
+.nutrition-section__toggle { position: absolute; z-index: 3; right: 1rem; bottom: 1rem; display: grid; width: 2.35rem; height: 2.35rem; place-items: center; padding: 0; border: 1px solid rgb(243 229 171 / 42%); border-radius: 50%; color: var(--color-gold-light); background: rgb(10 10 12 / 78%); box-shadow: 0 0 16px rgb(212 175 55 / 22%); cursor: pointer; }
+.nutrition-section__toggle:hover { background: rgb(212 175 55 / 18%); }
+.nutrition-section__toggle:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+.nutrition-section__toggle span { display: block; font-size: 1.2rem; line-height: 1; transition: transform 260ms ease; }
+.nutrition-section__toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+.nutrition-training { max-height: 0; overflow: hidden; padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--radius-lg); opacity: 0; background: linear-gradient(135deg, rgb(25 22 14 / 80%), rgb(12 12 16 / 92%)); pointer-events: none; transition: max-height 520ms ease, padding 520ms ease, border-color 520ms ease, opacity 260ms ease; }
+.nutrition-training.is-open { max-height: 280rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-color: rgb(212 175 55 / 24%); opacity: 1; pointer-events: auto; }
+.nutrition-training__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.8rem; }
+.nutrition-training__heading .section-title { margin-bottom: 0; }
+.nutrition-mode-switch { display: inline-flex; gap: 0.35rem; margin: 0.35rem 0 0.9rem; padding: 0.3rem; border: 1px solid rgb(212 175 55 / 24%); border-radius: 999px; background: rgb(0 0 0 / 18%); }
+.nutrition-mode-switch button { padding: 0.55rem 0.85rem; border: 1px solid transparent; border-radius: 999px; color: var(--color-muted); background: transparent; font: inherit; font-size: 0.76rem; cursor: pointer; }
+.nutrition-mode-switch button:hover { color: var(--color-text); }
+.nutrition-mode-switch button:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 2px; }
+.nutrition-mode-switch button.is-active { border-color: rgb(212 175 55 / 48%); color: #16130c; background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light)); box-shadow: 0 0 14px rgb(212 175 55 / 22%); }
+.nutrition-plan { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.nutrition-plan__week { padding: 1rem; border: 1px solid rgb(255 255 255 / 8%); border-radius: var(--radius-md); background: rgb(255 255 255 / 3%); }
+.nutrition-plan__week-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.8rem; }
+.nutrition-plan__week-heading strong { color: var(--color-gold-light); font-family: var(--font-display); font-size: 1.05rem; }
+.nutrition-plan__week-heading span { color: var(--color-muted); font-size: 0.72rem; text-align: right; }
+.nutrition-plan__days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.nutrition-plan__day { padding: 0.8rem; border: 1px solid rgb(212 175 55 / 16%); border-radius: var(--radius-sm); background: rgb(0 0 0 / 14%); }
+.nutrition-plan__day h3 { margin: 0 0 0.55rem; color: var(--color-gold-light); font-family: var(--font-display); font-size: 0.9rem; }
+.nutrition-plan__day ol { display: grid; gap: 0.5rem; margin: 0; padding: 0; color: var(--color-muted); font-size: 0.7rem; list-style: none; counter-reset: meal; }
+.nutrition-plan__day li { display: grid; gap: 0.16rem; padding-left: 1.4rem; counter-increment: meal; position: relative; line-height: 1.4; }
+.nutrition-plan__day li::before { position: absolute; left: 0; color: var(--color-gold); content: counter(meal, decimal-leading-zero); font-size: 0.65rem; }
+.nutrition-plan__day li span { color: var(--color-text); font-size: 0.66rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+@media (max-width: 680px) {
+  .running-plan { grid-template-columns: 1fr; }
+  .running-training__heading { flex-direction: column; }
+  .fitness-training__heading, .fitness-plan__week-heading, .nutrition-training__heading, .nutrition-plan__week-heading { flex-direction: column; }
+  .fitness-plan__schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fitness-plan__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nutrition-plan__days { grid-template-columns: 1fr; }
+  .nutrition-mode-switch { display: flex; }
+  .nutrition-mode-switch button { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running-section__toggle span, .running-training, .fitness-section__toggle span, .fitness-training, .nutrition-section__toggle span, .nutrition-training { transition: none; }
+}

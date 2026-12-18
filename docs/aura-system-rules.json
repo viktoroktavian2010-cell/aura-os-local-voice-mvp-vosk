@@ -1,0 +1,73 @@
+{
+  "rulesVersion": 2,
+  "enforcedBy": "npm run test:system-rules",
+  "voiceOutput": {
+    "singleSource": {
+      "file": "public/audio/aura-onboarding-first-greeting.mp3",
+      "sha256": "3d7963f1a45e16b016ea54ff8662a3df22c7d4561b0d1705b5cd03dbccddfcbc",
+      "durationSeconds": 30.04,
+      "format": "mp3, 44100 Hz, stereo, 320 kbps"
+    },
+    "builtInSynthesizers": "forbidden",
+    "voiceAutoSwitching": "forbidden",
+    "onPlaybackFailure": "text-only",
+    "dynamicTextToAudio": "forbidden",
+    "backgroundMusic": {
+      "file": "public/audio/aura-hypno-bg.mp3",
+      "role": "music, not voice; never substitutes the voice"
+    }
+  },
+  "speechInput": {
+    "engine": "vosk",
+    "enginePackage": "vosk-browser@0.0.8",
+    "browserSpeechRecognition": "forbidden",
+    "path": [
+      "microphone",
+      "AudioWorklet 16 kHz PCM",
+      "Vosk (WASM, Web Worker)",
+      "exact transcript",
+      "dispatchCommand"
+    ],
+    "kaldiRecognizerArguments": 1,
+    "grammarsOrPhraseHints": "forbidden",
+    "usageExamplesInVoiceReplies": "forbidden",
+    "transcriptRewritingBeforeEngine": "forbidden",
+    "inputGates": [
+      "confidence",
+      "wake word",
+      "cooldown",
+      "Aura speaking",
+      "VAD",
+      "energy threshold"
+    ],
+    "inputGatesAllowed": false,
+    "everyFinalUtteranceReachesEngine": true,
+    "everySampleReachesRecognizer": true,
+    "missingModelForLocale": "explicit error, never another language or engine",
+    "unrecognizedInput": "shown verbatim with a status; never dropped",
+    "models": [
+      {
+        "locale": "ru",
+        "name": "vosk-model-small-ru-0.22",
+        "zipUrl": "https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip",
+        "zipSha256": null,
+        "file": "models/vosk-model-small-ru-0.22.tar.gz"
+      },
+      {
+        "locale": "en",
+        "name": "vosk-model-small-en-us-0.15",
+        "zipUrl": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+        "zipSha256": null,
+        "file": "models/vosk-model-small-en-us-0.15.tar.gz"
+      },
+      {
+        "locale": "uk",
+        "name": "vosk-model-small-uk-v3-nano",
+        "zipUrl": "https://alphacephei.com/vosk/models/vosk-model-small-uk-v3-nano.zip",
+        "zipSha256": null,
+        "file": "models/vosk-model-small-uk-v3-nano.tar.gz"
+      }
+    ],
+    "modelsPinNote": "zipSha256 is null until `npm run models:pin` has been run once with network access; commit the result. A build with an unpinned model fails unless AURA_VOSK_ALLOW_UNPINNED=1."
+  }
+}

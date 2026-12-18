@@ -1,0 +1,26 @@
+{
+  "manifestVersion": 3,
+  "supportedLocales": [
+    "ru",
+    "en"
+  ],
+  "voiceBrief": "Use only the fixed user-provided recording. Do not synthesize speech, select another voice, or fall back to a system voice.",
+  "pathPattern": "public/audio/aura-onboarding-first-greeting.mp3",
+  "lines": [
+    {
+      "id": "screen.dashboard",
+      "audio": {
+        "ru": {
+          "audioFile": "audio/aura-onboarding-first-greeting.mp3",
+          "text": "Здравствуйте. Я Асура, ваш личный помощник. Помогу заботиться о здоровье, финансах и целях — в удобном для вас ритме. Как к вам обращаться?",
+          "direction": "Использовать только предоставленную локальную аудиозапись. Персонализация и иной динамический текст остаются текстовыми."
+        },
+        "en": {
+          "audioFile": "audio/aura-onboarding-first-greeting.mp3",
+          "text": "Hello. I’m Aura, your personal assistant. I’m here to help you care for your health, finances, and goals at your own pace. What should I call you?",
+          "direction": "Use only the fixed user-provided local recording. Personalization and other dynamic text remain text-only."
+        }
+      }
+    }
+  ]
+}

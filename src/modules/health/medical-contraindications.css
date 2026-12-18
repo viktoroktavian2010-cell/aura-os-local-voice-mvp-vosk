@@ -1,0 +1,44 @@
+.medical-contraindications {
+  margin-top: 1rem;
+  border: 1px solid rgb(255 55 70 / 48%);
+  background: linear-gradient(135deg, rgb(69 10 20 / 43%), rgb(17 13 17 / 95%) 55%, rgb(30 12 18 / 88%));
+  box-shadow: 0 0 30px rgb(245 38 55 / 11%), inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+.medical-contraindications__header,
+.medical-contraindications__title-wrap,
+.medical-contraindications__actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.medical-contraindications__title-wrap { justify-content: flex-start; min-width: 0; }
+.medical-contraindications__cross { position: relative; flex: 0 0 3rem; width: 3rem; height: 3rem; border-radius: 0.85rem; background: linear-gradient(145deg, #ff3048, #b60823); box-shadow: 0 0 24px rgb(255 31 62 / 48%), inset 0 1px 0 rgb(255 255 255 / 35%); }
+.medical-contraindications__cross::before,
+.medical-contraindications__cross::after { position: absolute; top: 50%; left: 50%; display: block; width: 1.65rem; height: 0.42rem; border-radius: 0.3rem; background: #fff; box-shadow: 0 1px 5px rgb(95 0 10 / 30%); content: ''; transform: translate(-50%,-50%); }
+.medical-contraindications__cross::after { width: 0.42rem; height: 1.65rem; }
+.medical-contraindications__eyebrow { margin: 0 0 0.25rem; color: #ff7a86; font-size: 0.65rem; font-weight: 750; letter-spacing: 0.12em; }
+.medical-contraindications .section-title { margin: 0; color: #fff1f2; }
+.medical-contraindications__help-button { flex: 0 0 2.35rem; width: 2.35rem; height: 2.35rem; padding: 0; border: 1px solid rgb(255 127 140 / 70%); border-radius: 50%; color: #fff; background: rgb(195 20 43 / 28%); font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+.medical-contraindications__help-button:hover { background: rgb(215 28 53 / 55%); }
+.medical-contraindications__help-button:focus-visible { outline: 2px solid #ff8e99; outline-offset: 3px; }
+.medical-contraindications__intro { margin: 0.85rem 0; color: var(--color-muted); font-size: 0.82rem; line-height: 1.6; }
+.medical-contraindications__help { margin: 0.9rem 0; padding: 0.9rem 1rem; border: 1px solid rgb(255 104 119 / 30%); border-radius: var(--radius-sm); color: #f5dfe1; background: rgb(122 15 30 / 25%); font-size: 0.8rem; line-height: 1.65; }
+.medical-contraindications__help strong { color: #ff9ca5; }
+.medical-contraindications__input { min-height: 7rem; resize: vertical; border-color: rgb(255 118 130 / 35%); background: rgb(8 8 10 / 58%); }
+.medical-contraindications__input:focus { border-color: #ff6677; box-shadow: 0 0 0 3px rgb(255 55 75 / 16%); }
+.medical-contraindications__actions { justify-content: flex-start; flex-wrap: wrap; margin-top: 0.75rem; }
+.medical-contraindications__actions .gold-button { display: inline-flex; align-items: center; gap: 0.45rem; }
+.medical-contraindications__status { color: #d7c8ca; font-size: 0.74rem; }
+.medical-contraindications__voice-error { margin: 0.6rem 0 0; color: #ff9ca5; font-size: 0.78rem; }
+.medical-contraindications__results { margin-top: 1rem; padding: 0.85rem 1rem; border: 1px solid rgb(80 184 137 / 27%); border-left: 3px solid #58bf8a; border-radius: var(--radius-sm); background: rgb(25 87 62 / 13%); }
+.medical-contraindications__results.has-warnings { border-color: rgb(255 89 101 / 38%); border-left-color: #ff4c5e; background: rgb(115 15 27 / 23%); }
+.medical-contraindications__results h3 { margin: 0 0 0.5rem; color: #d9f4e6; font-size: 0.85rem; }
+.medical-contraindications__results.has-warnings h3 { color: #ffb5bc; }
+.medical-contraindications__results p,
+.medical-contraindications__results ul { margin: 0; color: #e0d9da; font-size: 0.78rem; line-height: 1.6; }
+.medical-contraindications__results ul { display: grid; gap: 0.55rem; padding-left: 1.15rem; }
+.medical-contraindications__results li::marker { color: #ff6372; }
+.medical-contraindications__results strong { color: #fff0f1; }
+.medical-contraindications__disclaimer { margin: 0.8rem 0 0; color: #bdb2b4; font-size: 0.68rem; line-height: 1.55; }
+@media (max-width: 600px) {
+  .medical-contraindications__header { align-items: flex-start; }
+  .medical-contraindications__cross { flex-basis: 2.5rem; width: 2.5rem; height: 2.5rem; }
+  .medical-contraindications__title-wrap { gap: 0.75rem; }
+  .medical-contraindications__title-wrap .section-title { font-size: 1.08rem; }
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090B10">
+<title>Дыхательная практика — Аура</title>
+<style>
+  :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #090B10; color: #f2f4f7; }
+  * { box-sizing: border-box; }
+  body { min-width: 320px; min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 40%, #172332 0, #0d1119 44%, #090B10 100%); }
+  button, input { font: inherit; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #f6e8ad; outline-offset: 3px; }
+  .widget { width: min(760px, 100%); overflow: hidden; padding: clamp(18px, 4vw, 30px); border: 1px solid rgb(216 184 91 / 30%); border-radius: 20px; background: linear-gradient(145deg, rgb(20 27 37 / 94%), rgb(9 11 16 / 98%)); box-shadow: 0 24px 80px rgb(0 0 0 / 42%), inset 0 1px rgb(255 255 255 / 5%); }
+  .eyebrow { margin: 0 0 7px; color: #f1df9c; font-size: 11px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+  h1 { margin: 0; color: #fff8e4; font-size: clamp(22px, 4vw, 30px); letter-spacing: -.02em; }
+  .subhead { margin: 8px 0 20px; color: #aab5c1; font-size: 13px; line-height: 1.6; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .tab { min-height: 60px; padding: 10px 12px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 11px; color: #d0d6dd; text-align: left; background: rgb(255 255 255 / 3%); cursor: pointer; transition: .18s ease; }
+  .tab:hover { border-color: rgb(216 184 91 / 62%); }
+  .tab[aria-selected="true"] { border-color: #d8c174; color: #fff3c5; background: linear-gradient(120deg, rgb(216 184 91 / 17%), rgb(71 131 171 / 13%)); box-shadow: 0 0 20px rgb(216 184 91 / 9%); }
+  .tab strong { display: block; font-size: 13px; }
+  .tab small { display: block; margin-top: 4px; color: #a6afba; font-size: 10px; letter-spacing: .06em; }
+  .practice { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 22px; max-width: 590px; margin: 8px auto 18px; }
+  .visual { position: relative; display: grid; min-height: 270px; place-items: center; }
+  .ring { position: relative; z-index: 1; display: grid; width: min(220px, 67vw); aspect-ratio: 1; place-items: center; border: 2px solid transparent; border-radius: 50%; background: linear-gradient(#111923, #111923) padding-box, conic-gradient(from 25deg, #916b20, #f7e6a0 18%, #b88d36 35%, #f8eab8 53%, #9b7425 74%, #e5c76e 91%, #916b20) border-box; box-shadow: 0 0 25px rgb(223 185 80 / 18%), inset 0 0 30px rgb(216 184 91 / 8%); }
+  .ring::before, .ring::after { position: absolute; inset: 7px; border: 1px solid rgb(246 232 173 / 21%); border-radius: inherit; content: ""; }
+  .ring::after { inset: -10px; border-color: rgb(216 184 91 / 13%); }
+  .sphere { --scale: .72; width: 53%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 31% 25%, #e1fbff 0, #a4e9ff 10%, #72d7ff 28%, #2b9bd4 57%, #17517e 80%, #10273f 100%); box-shadow: 0 0 18px rgb(81 202 255 / 78%), 0 0 44px rgb(57 180 255 / 48%), inset -10px -12px 18px rgb(0 26 59 / 50%), inset 5px 6px 12px rgb(237 251 255 / 63%); transform: scale(var(--scale)); will-change: transform; }
+  .orbit { position: absolute; width: 244px; aspect-ratio: 1; border: 1px solid rgb(117 217 255 / 8%); border-radius: 50%; }
+  .orbit.outer { width: 270px; border-color: rgb(216 184 91 / 8%); }
+  .readout { text-align: center; }
+  .mode { margin: 0 0 4px; color: #f1df9c; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .phase { margin: 0; font-size: 25px; font-weight: 650; }
+  .count { margin: 0; color: #d7f4ff; font-size: clamp(62px, 11vw, 82px); font-weight: 300; line-height: 1.1; font-variant-numeric: tabular-nums; text-shadow: 0 0 26px rgb(117 217 255 / 28%); }
+  .count small { color: #9eb0bf; font-size: 18px; }
+  .hint { min-height: 42px; margin: 6px 0; color: #b6c0cc; font-size: 12px; line-height: 1.6; }
+  .status { margin: 0; color: #8f9ba8; font-size: 11px; }
+  .controls { display: flex; justify-content: center; gap: 9px; margin-top: 14px; }
+  .controls button { min-width: 94px; padding: 10px 17px; border: 1px solid #d8c174; border-radius: 99px; color: #f8edc7; background: rgb(216 184 91 / 9%); cursor: pointer; }
+  .controls .primary { color: #11151a; border-color: #e8d184; font-weight: 750; background: linear-gradient(125deg, #f4e4a5, #c6a448); }
+  .controls button:hover { filter: brightness(1.12); }
+  .settings { padding: 14px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 12px; background: rgb(0 0 0 / 20%); }
+  .settings-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .settings-title strong, .settings-title small { display: block; }
+  .settings-title strong { color: #e5d59e; font-size: 12px; }
+  .settings-title small { margin-top: 3px; color: #8793a0; font-size: 10px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button { padding: 6px 10px; border: 1px solid rgb(216 184 91 / 28%); border-radius: 99px; color: #d8c88e; font-size: 11px; background: rgb(216 184 91 / 5%); cursor: pointer; }
+  .fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .fields label { color: #aeb9c5; font-size: 11px; }
+  .input-wrap { display: flex; align-items: center; gap: 5px; margin-top: 5px; padding: 7px 8px; border: 1px solid rgb(255 255 255 / 11%); border-radius: 8px; background: rgb(255 255 255 / 3%); }
+  .input-wrap input { width: 100%; min-width: 0; border: 0; color: #f1f3f5; font-size: 13px; background: transparent; }
+  .input-wrap small { color: #788695; font-size: 10px; }
+  .safety { margin: 12px 2px 0; color: #a6b0bb; font-size: 11px; line-height: 1.6; }
+  @media (max-width: 560px) { body { padding: 12px; } .practice { grid-template-columns: 1fr; gap: 0; margin-block: 6px 16px; } .visual { min-height: 240px; } .ring { width: 195px; } .orbit { width: 220px; } .orbit.outer { width: 246px; } .readout { padding-bottom: 12px; } .tab { padding: 9px; } .tab strong { font-size: 11px; } .fields { gap: 5px; } .fields label { font-size: 10px; } .input-wrap { padding: 6px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } .sphere { will-change: auto; } }
+</style>
+</head>
+<body>
+<main class="widget" aria-labelledby="title">
+  <p class="eyebrow">Аура · дыхательная практика</p>
+  <h1 id="title">Дышите в своём ритме</h1>
+  <p class="subhead">Выберите режим или настройте длительность каждой фазы. Счёт — ориентир, не норматив.</p>
+  <div class="tabs" role="tablist" aria-label="Режим дыхания">
+    <button id="mode-tab" class="tab" type="button" role="tab" data-mode="relax" aria-selected="true" aria-controls="panel" tabindex="0"><strong>Расслабление</strong><small>4 · 4 · 6 · 2</small></button>
+    <button class="tab" type="button" role="tab" data-mode="focus" aria-selected="false" aria-controls="panel" tabindex="-1"><strong>Концентрация</strong><small>4 · 4 · 4 · 4</small></button>
+    <button class="tab" type="button" role="tab" data-mode="sleep" aria-selected="false" aria-controls="panel" tabindex="-1"><strong>Быстрый сон</strong><small>4 · 7 · 8 · 0</small></button>
+  </div>
+  <section class="practice" aria-label="Дыхательный таймер">
+    <div class="visual" aria-hidden="true"><div class="ring"><div class="sphere" id="sphere"></div></div><div class="orbit"></div><div class="orbit outer"></div></div>
+    <div class="readout" id="panel" role="tabpanel" aria-labelledby="mode-tab-relax">
+      <p class="mode" id="mode-title">Расслабление</p><p class="phase" id="phase" aria-live="polite">Вдох</p>
+      <p class="count" id="count">04<small> с</small></p><p class="hint" id="hint">Мягкий ритм, чтобы отпустить напряжение.</p>
+      <p class="status" id="status">Пауза · ритм 4–4–6–2</p>
+      <div class="controls"><button class="primary" type="button" id="toggle">Старт</button><button type="button" id="reset">Сброс</button></div>
+    </div>
+  </section>
+  <section class="settings" aria-label="Настройка дыхательного ритма">
+    <div class="settings-head"><div class="settings-title"><strong>Настройка ритма</strong><small>0–30 секунд; ноль отключает фазу</small></div>
+      <div class="presets" role="group" aria-label="Готовые ритмы"><button type="button" data-preset="box">4–4–4–4</button><button type="button" data-preset="478">4–7–8</button><button type="button" data-preset="55">5–5</button></div>
+    </div>
+    <div class="fields">
+      <label>Вдох<span class="input-wrap"><input type="number" min="0" max="30" step="1" value="4" data-phase="inhale"><small>сек</small></span></label>
+      <label>Задержка<span class="input-wrap"><input type="number" min="0" max="30" step="1" value="4" data-phase="hold"><small>сек</small></span></label>
+      <label>Выдох<span class="input-wrap"><input type="number" min="0" max="30" step="1" value="6" data-phase="exhale"><small>сек</small></span></label>
+      <label>Пауза<span class="input-wrap"><input type="number" min="0" max="30" step="1" value="2" data-phase="pause"><small>сек</small></span></label>
+    </div>
+  </section>
+  <p class="safety">Дышите без усилия. При головокружении, нехватке воздуха, тревоге или дискомфорте остановитесь и вернитесь к естественному дыханию. Задержки можно сократить или отключить; режим «Быстрый сон» не гарантирует мгновенное засыпание.</p>
+</main>
+<script>
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const fields = [...document.querySelectorAll('[data-phase]')];
+  const modes = {
+    relax: { title: 'Расслабление', hint: 'Мягкий ритм, чтобы отпустить напряжение.', values: [4, 4, 6, 2] },
+    focus: { title: 'Концентрация', hint: 'Ровный квадратный ритм для собранности.', values: [4, 4, 4, 4] },
+    sleep: { title: 'Быстрый сон', hint: 'Спокойный ритм перед отдыхом — без усилия.', values: [4, 7, 8, 0] }
+  };
+  const presets = { box: [4, 4, 4, 4], '478': [4, 7, 8, 0], '55': [5, 0, 5, 0] };
+  const phaseLabels = { inhale: 'Вдох', hold: 'Задержка', exhale: 'Выдох', pause: 'Пауза' };
+  let timings = { inhale: 4, hold: 4, exhale: 6, pause: 2 };
+  let activeMode = 'relax';
+  let running = false;
+  let elapsed = 0;
+  let raf = 0;
+  let startAt = 0;
+  let lastPhase = '';
+  let lastCount = -1;
+  const sphere = $('#sphere');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const keys = ['inhale', 'hold', 'exhale', 'pause'];
+  const fmt = () => keys.map(key => timings[key]).join('–');
+  const phaseList = () => keys.filter(key => timings[key] > 0).map(key => ({ key, duration: timings[key] * 1000 }));
+  function syncFields() { fields.forEach((field, index) => { field.value = String(timings[keys[index]]); }); }
+  function updateStatus() { $('#status').textContent = `${running ? 'Идёт цикл дыхания' : 'Пауза'} · ритм ${fmt()}`; $('#toggle').textContent = running ? 'Пауза' : 'Старт'; }
+  function setMode(id, shouldStart = true) {
+    activeMode = id; timings = Object.fromEntries(keys.map((key, index) => [key, modes[id].values[index]]));
+    elapsed = 0; syncFields(); $('#mode-title').textContent = modes[id].title; $('#hint').textContent = modes[id].hint;
+    document.querySelectorAll('.tab').forEach(tab => { const selected = tab.dataset.mode === id; tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1; });
+    $('#panel').setAttribute('aria-labelledby', `mode-tab-${id}`);
+    running = shouldStart; updateStatus(); if (!running) resetReadout(); else begin();
+  }
+  function resetReadout() {
+    const first = phaseList()[0]; $('#phase').textContent = first ? phaseLabels[first.key] : 'Пауза';
+    $('#count').innerHTML = `${String(first ? timings[first.key] : 0).padStart(2, '0')}<small> с</small>`;
+    sphere.style.setProperty('--scale', '.72'); lastPhase = ''; lastCount = -1;
+  }
+  function begin() { cancelAnimationFrame(raf); startAt = performance.now() - elapsed; updateStatus(); raf = requestAnimationFrame(tick); }
+  function tick(now) {
+    elapsed = Math.max(0, now - startAt);
+    const phases = phaseList(); const total = phases.reduce((sum, phase) => sum + phase.duration, 0);
+    if (!total) { running = false; updateStatus(); resetReadout(); return; }
+    let offset = elapsed % total; let current = phases[0];
+    for (const item of phases) { if (offset < item.duration) { current = item; break; } offset -= item.duration; }
+    const progress = Math.max(0, Math.min(1, offset / current.duration));
+    const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+    let scale = .72;
+    if (current.key === 'inhale') scale = .72 + .28 * eased;
+    else if (current.key === 'hold') scale = 1;
+    else if (current.key === 'exhale') scale = 1 - .28 * eased;
+    sphere.style.setProperty('--scale', reducedMotion.matches ? (current.key === 'hold' ? '1' : '.86') : String(scale));
+    if (current.key !== lastPhase) { lastPhase = current.key; $('#phase').textContent = phaseLabels[current.key]; }
+    const count = Math.max(1, Math.ceil((current.duration - offset) / 1000));
+    if (count !== lastCount) { lastCount = count; $('#count').innerHTML = `${String(count).padStart(2, '0')}<small> с</small>`; }
+    raf = requestAnimationFrame(tick);
+  }
+  function applyValues(values) {
+    timings = Object.fromEntries(keys.map((key, index) => [key, values[index]])); elapsed = 0; syncFields();
+    $('#mode-title').textContent = 'Своя настройка'; $('#hint').textContent = 'Настройте длительность каждой фазы под себя.';
+    document.querySelectorAll('.tab').forEach((tab, index) => { tab.setAttribute('aria-selected', 'false'); tab.tabIndex = index === 0 ? 0 : -1; });
+    $('#panel').removeAttribute('aria-labelledby');
+    resetReadout(); updateStatus(); if (running) begin();
+  }
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.id = `mode-tab-${tab.dataset.mode}`;
+    tab.addEventListener('click', () => setMode(tab.dataset.mode));
+  });
+  $('.tabs').addEventListener('keydown', event => {
+    const tabs = [...document.querySelectorAll('.tab')];
+    const index = tabs.indexOf(document.activeElement); let next = index;
+    if (event.key === 'ArrowRight') next = (Math.max(index, 0) + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (Math.max(index, 0) - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    if (next !== index) { event.preventDefault(); tabs[next].focus(); setMode(tabs[next].dataset.mode); }
+  });
+  document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => applyValues(presets[button.dataset.preset])));
+  fields.forEach(field => field.addEventListener('input', () => {
+    const next = Math.max(0, Math.min(30, Math.round(Number(field.value) || 0))); field.value = String(next);
+    timings[field.dataset.phase] = next; elapsed = 0;
+    $('#mode-title').textContent = 'Своя настройка'; $('#hint').textContent = 'Настройте длительность каждой фазы под себя.';
+    document.querySelectorAll('.tab').forEach((tab, index) => { tab.setAttribute('aria-selected', 'false'); tab.tabIndex = index === 0 ? 0 : -1; });
+    $('#panel').removeAttribute('aria-labelledby');
+    resetReadout(); updateStatus(); if (running) begin();
+  }));
+  $('#toggle').addEventListener('click', () => {
+    if (running) { running = false; cancelAnimationFrame(raf); updateStatus(); }
+    else if (phaseList().length) { running = true; begin(); }
+  });
+  $('#reset').addEventListener('click', () => { running = false; cancelAnimationFrame(raf); elapsed = 0; updateStatus(); resetReadout(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+.breathing-section { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+.breathing-section__banner { position: relative; min-height: clamp(15rem, 32vw, 25rem); }
+.breathing-section__banner .sport-banner { height: 100%; }
+.breathing-section__toggle { position: absolute; z-index: 3; right: 1rem; bottom: 1rem; display: grid; width: 2.35rem; height: 2.35rem; place-items: center; padding: 0; border: 1px solid rgb(243 229 171 / 42%); border-radius: 50%; color: var(--color-gold-light); background: rgb(10 10 12 / 78%); box-shadow: 0 0 16px rgb(212 175 55 / 22%); cursor: pointer; }
+.breathing-section__toggle:hover { background: rgb(212 175 55 / 18%); }
+.breathing-section__toggle:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+.breathing-section__toggle span { display: block; font-size: 1.2rem; line-height: 1; transition: transform 260ms ease; }
+.breathing-section__toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+.breathing-practices { max-height: 0; overflow: hidden; padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--radius-lg); opacity: 0; background: linear-gradient(135deg, rgb(25 22 14 / 80%), rgb(12 12 16 / 92%)); pointer-events: none; transition: max-height 520ms ease, padding 520ms ease, border-color 520ms ease, opacity 260ms ease; }
+.breathing-practices.is-open { max-height: 300rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-color: rgb(212 175 55 / 24%); opacity: 1; pointer-events: auto; }
+.breathing-practices__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
+.breathing-practices__heading .section-title { margin-bottom: 0; }
+.breathing-practices__intro { max-width: 68rem; margin: 0 0 1rem; color: var(--color-muted); font-size: 0.82rem; line-height: 1.65; }
+.breathing-practices__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.breathing-practice { display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 1rem; border: 1px solid rgb(212 175 55 / 20%); border-radius: var(--radius-md); background: linear-gradient(145deg, rgb(255 255 255 / 4%), rgb(0 0 0 / 18%)); }
+.breathing-practice__meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+.breathing-practice__index { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid rgb(212 175 55 / 42%); border-radius: 50%; color: var(--color-gold-light); font-family: var(--font-display); font-size: 0.75rem; }
+.breathing-practice__duration { color: var(--color-gold-light); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.breathing-practice h3 { margin: 0 0 0.45rem; color: var(--color-text); font-family: var(--font-display); font-size: 1.2rem; }
+.breathing-practice__purpose { min-height: 3.2em; margin: 0 0 0.8rem; color: var(--color-muted); font-size: 0.76rem; line-height: 1.55; }
+.breathing-practice__rhythm { display: grid; gap: 0.4rem; margin: 0 0 0.8rem; padding: 0.7rem; border: 1px solid rgb(255 255 255 / 7%); border-radius: var(--radius-sm); background: rgb(0 0 0 / 17%); }
+.breathing-practice__rhythm div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.45rem; align-items: baseline; }
+.breathing-practice__rhythm dt { color: var(--color-gold); font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.breathing-practice__rhythm dd { margin: 0; color: var(--color-text); font-size: 0.7rem; line-height: 1.45; }
+.breathing-practice ol { display: grid; gap: 0.55rem; margin: 0 0 0.8rem; padding: 0 0 0 1.25rem; color: var(--color-muted); font-size: 0.73rem; line-height: 1.55; }
+.breathing-practice li { padding-left: 0.15rem; }
+.breathing-practice li::marker { color: var(--color-gold); font-weight: 700; }
+.breathing-practice__note { margin: auto 0 0; padding-top: 0.7rem; border-top: 1px solid rgb(212 175 55 / 15%); color: rgb(245 245 245 / 76%); font-size: 0.69rem; line-height: 1.5; }
+.breathing-practices__safety { margin: 0.9rem 0 0; padding: 0.85rem 1rem; border-left: 2px solid var(--color-gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--color-muted); background: rgb(212 175 55 / 6%); font-size: 0.72rem; line-height: 1.6; }
+.breathing-practices__safety strong { color: var(--color-gold-light); }
+
+@media (max-width: 900px) {
+  .breathing-practices__grid { grid-template-columns: 1fr; }
+  .breathing-practice__purpose { min-height: 0; }
+}
+
+@media (max-width: 680px) {
+  .breathing-practices__heading { flex-direction: column; }
+  .breathing-practice__rhythm div { grid-template-columns: 4rem 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathing-section__toggle span, .breathing-practices { transition: none; }
+}
+
+.breathing-cards-control { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0 0.65rem; color: var(--color-gold-light); font-size: 0.78rem; font-weight: 650; letter-spacing: 0.04em; }
+.breathing-cards-control__toggle { display: grid; width: 2.1rem; height: 2.1rem; place-items: center; padding: 0; border: 1px solid rgb(243 229 171 / 42%); border-radius: 50%; color: var(--color-gold-light); background: rgb(10 10 12 / 78%); box-shadow: 0 0 12px rgb(212 175 55 / 18%); cursor: pointer; }
+.breathing-cards-control__toggle:hover { background: rgb(212 175 55 / 18%); }
+.breathing-cards-control__toggle:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+.breathing-cards-control__toggle span { display: block; font-size: 1.2rem; line-height: 1; transition: transform 260ms ease; }
+.breathing-cards-control__toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+.breathing-cards-panel { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 420ms ease, opacity 220ms ease; }
+.breathing-cards-panel.is-open { max-height: 180rem; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .breathing-cards-control__toggle span, .breathing-cards-panel { transition: none; } }
